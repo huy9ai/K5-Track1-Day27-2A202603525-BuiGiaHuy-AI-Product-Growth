@@ -17,21 +17,15 @@ Bài đã chọn: **A · Keeply**, app AI nghe cuộc họp và viết biên b�
 
 ## Bộ chỉ số của mô hình: đo được hay chưa
 
-Bộ chỉ số B2C, đóng vai người vận hành Keeply và hỏi "số này nằm ở hệ thống nào". Khối 2 chưa mở ở trạm này.
+Đối chiếu theo đúng 6 chỉ số trong slide **"Bộ chỉ số B2C"** (deck Day 27 trên LMS), đóng vai người vận hành Keeply và hỏi "số này nằm ở hệ thống nào". Khối 2 chưa mở ở trạm này.
 
 | Chỉ số | Trạng thái | Số nằm ở đâu / cần gì để đo |
 |---|---|---|
-| Chi phí AI trung bình mỗi người trả tiền | Đo được hôm nay | Khối 1 (28.000đ/tháng); hằng tuần lấy từ hoá đơn nhà cung cấp mô hình ghép với log chi phí theo tài khoản |
-| Chi phí AI của nhóm dùng nặng | Đo được hôm nay | Khối 1 (10% nặng nhất: 85.000đ/tháng mỗi người); log chi phí theo tài khoản, xếp theo chi phí 30 ngày |
-| Chi phí AI mỗi người dùng miễn phí | Đo được hôm nay | Khối 1 (2.500đ/tháng); log chi phí lọc theo tài khoản gói miễn phí |
-| CAC mỗi người trả tiền | Đo được hôm nay | Khối 1 (420.000đ); hằng tuần: chi tiêu trên trình quản lý quảng cáo ÷ số người thanh toán lần đầu ở cổng thanh toán |
-| Thời gian hoàn vốn CAC | Đo được hôm nay | Tính từ Khối 1: CAC ÷ (giá − chi phí AI) = 420.000 ÷ 71.000 ≈ 5,9 tháng |
-| Kích hoạt 7 ngày (có biên bản thật đầu tiên) | Chưa đo được, làm được trong 2 tuần | Cần gắn sự kiện `meeting_recorded` (có thời lượng, số giọng nói) và `transcript_opened` trong app, rồi chờ 1 cohort tuần đủ 7 ngày |
-| Giữ chân tuần 4 của người trả tiền mới | Chưa đo được, làm được trong 2 tuần | Cần ghép bảng thanh toán (ngày trả tiền đầu) với sự kiện `meeting_recorded`; cohort đầu tiên chỉ có số sau 28 ngày nên mốc thật có sau 2 cohort |
-| Tần suất dùng (cuộc họp thật mỗi tuần mỗi người trả tiền) | Chưa đo được, làm được trong 2 tuần | Cùng sự kiện `meeting_recorded`; cần thêm 2 tuần để biết nhịp dùng tự nhiên là tuần hay tháng |
-| Chuyển đổi miễn phí → trả tiền trong 35 ngày | Chưa đo được, làm được trong 2 tuần | Cần ghép ngày đăng ký (bảng tài khoản) với ngày thanh toán đầu; cohort đầu tiên phải đủ 35 ngày |
-| Tỷ lệ người trả tiền dùng nặng | Chưa đo được, làm được trong 2 tuần | Cần bảng chi phí AI cộng dồn 30 ngày theo tài khoản (hiện chỉ có số trung bình theo nhóm trong Khối 1) |
-| Tỷ lệ rời bỏ tháng của người trả tiền | Chưa đo được, làm được trong 2 tuần | Báo cáo gia hạn / huỷ của cổng thanh toán; cần chốt cách đếm người huỷ giữa kỳ và người hoàn tiền |
-| LTV thật theo cohort | Chưa biết cách đo | Đời sống khách phải ≥ 17,7 tháng mới đạt LTV/CAC 3; trước khi có cohort đủ già thì chỉ suy được LTV từ tỷ lệ rời bỏ, chưa đo trực tiếp được |
-| Giới thiệu tự nhiên (người dự họp thấy biên bản Keeply rồi tự đăng ký) | Chưa biết cách đo | Biên bản chia sẻ ra ngoài không mang mã giới thiệu; chưa biết cách gán một lượt đăng ký mới cho cuộc họp đã chia sẻ |
-| Lý do huỷ gói | Chưa biết cách đo | Nếu người dùng huỷ trong cài đặt gói của App Store / Google Play thì Keeply không thấy màn hình huỷ, nên không hỏi được lý do ngay lúc huỷ |
+| Sau 30 ngày, tỷ lệ người ở lại đã ngừng rơi chưa ★ | Chưa đo được, làm được trong 2 tuần | Cần gắn sự kiện `meeting_recorded` (≥ 10 phút, ≥ 2 giọng nói) kèm ngày đăng ký / ngày thanh toán đầu để vẽ đường giữ chân theo tuần/ngày; triển khai đo trong 2 tuần nhưng phải chờ cohort đủ 30–60 ngày mới thấy đường giữ chân có đi ngang hay không |
+| % người mới làm được một việc có ích ngay ngày đầu | Chưa đo được, làm được trong 2 tuần | Cần gắn sự kiện `meeting_recorded` và `transcript_opened` trong 24 giờ đầu kể từ lúc đăng ký (loại cuộc họp mẫu onboarding và tài khoản test) |
+| Tiền AI của nhóm dùng nặng ÷ doanh thu mỗi người | Đo được hôm nay | Khối 1: `85.000đ ÷ 99.000đ ≈ 0,86` (vượt mức đỏ `> 0,6` trên slide); hằng tuần lấy từ hoá đơn nhà cung cấp mô hình ghép với log chi phí theo tài khoản |
+| % người dùng thử chuyển sang trả tiền | Chưa đo được, làm được trong 2 tuần | Cần ghép ngày đăng ký gói miễn phí (bảng tài khoản) với ngày thanh toán lần đầu ở cổng thanh toán; loại tài khoản test và các ca hoàn tiền trong 7 ngày |
+| Sau 12 tháng còn bao nhiêu người trả tiền | Chưa biết cách đo | Keeply chưa vận hành đủ 12 tháng để có cohort thật; đồng thời nếu người dùng huỷ hoặc gia hạn qua App Store / Google Play thì chưa biết cách ghép đầy đủ lịch sử 12 tháng và người quay lại sau khi huỷ |
+| LTV / CAC · thời gian hoàn vốn (Day 24) | Đo được hôm nay | Thời gian hoàn vốn tính được từ Khối 1: `420.000 ÷ (99.000 − 28.000) ≈ 5,9 tháng`; riêng `LTV / CAC` thật theo cohort chưa đo trực tiếp được (mới có mục tiêu `≥ 3` trong Khối 1, cần đời sống ≥ 17,7 tháng hoặc tỷ lệ rời bỏ thật) |
+
+*Ghi chú đối chiếu:* Từ Khối 1, Keeply còn đo được ngay các đầu vào kinh tế đơn vị gồm chi phí AI trung bình mỗi người trả tiền (`28.000đ/tháng`), chi phí AI mỗi người dùng miễn phí (`2.500đ/tháng`) và CAC (`420.000đ`). Sang Trạm 2 ([`2-metrics.csv`](2-metrics.csv)), 6 chỉ số khung này được cụ thể hoá thành 8 thẻ đèn khớp với dữ liệu và định nghĩa của Keeply.
